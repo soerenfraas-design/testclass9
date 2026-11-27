@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test: Weg in die NS-Diktatur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sachlich, schulisch, wie das gedruckte Arbeitsblatt
+   IDEA: das Testblatt der Hans-Brüggemann-Schule, nur digital ausfüllbar
+   PICTURE: der Fragebogen selbst
+   COLOUR and TYPE: Open Sans, Blau #2D82AE, graue Nummernkästen, Weiß
+   LAYOUT: eine ruhige Spalte wie ein A4-Blatt */
+:root{color-scheme:light dark;--bg:light-dark(#eef0f2,#16191c);--paper:light-dark(#fff,#1f2327);--ink:light-dark(#111,#e9eaec);--mut:light-dark(#555,#a9adb2);--line:light-dark(#000,#8a8f95);--soft:light-dark(#7a7a7a,#555b61);--blue:light-dark(#2D82AE,#6fb7dd);--sel:light-dark(#e7f1fb,#1d3446);--warn:light-dark(#fbebeb,#3a2122);--warnink:light-dark(#a32d2d,#f09595);--ok:light-dark(#e5f4e4,#1e3320);--lila:light-dark(#efedff,#2a2744)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Open Sans",Arial,sans-serif;overflow-x:clip}
+.paper{max-width:820px;margin:24px auto;background:var(--paper);padding:clamp(18px,5vw,56px);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.top{text-align:center;border-bottom:1px solid var(--line);padding-bottom:10px;font-size:15px}
+.top b{font-weight:600;display:block;font-size:17px}
+.titel{font-weight:600;font-size:clamp(20px,3.4vw,26px);margin:18px 0 6px;line-height:1.2}
+.row{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0}
+.row label{font-weight:600}
+.row input{font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--soft);background:var(--paper);color:var(--ink);min-height:44px;flex:1 1 220px;max-width:360px}
+.row .r{margin-left:auto;color:var(--mut)}
+.nbox{display:inline-block;background:#949494;color:#fff;font-size:12px;font-weight:600;padding:1px 6px;margin-left:auto}
+.hint{font-weight:600;margin:16px 0 4px}
+h2{color:var(--blue);font-size:19px;font-weight:600;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding-bottom:4px;margin:30px 0 8px}
+h2 svg{display:block;stroke:var(--blue)}
+.q{border:0;margin:0;padding:12px 0 14px;border-bottom:1px dashed light-dark(#d8d8d8,#34383d)}
+.q legend{display:flex;gap:10px;font-weight:600;padding:0;margin-bottom:8px}
+.circ{flex:none;width:24px;height:24px;border:1px solid var(--line);border-radius:50%;font-size:13px;display:grid;place-items:center}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px;padding-left:34px}
+.opt{display:flex;gap:8px;align-items:flex-start;padding:9px 10px;min-height:44px;border:1px solid light-dark(#cfcfcf,#3d4247);cursor:pointer;font-size:15px}
+.opt:hover{border-color:var(--blue)}
+.opt input{flex:none;width:18px;height:18px;margin:2px 0 0;accent-color:var(--blue)}
+.opt .lt{color:var(--mut)}
+.opt:has(input:checked){background:var(--sel);border-color:var(--blue)}
+.opt:has(input:focus-visible){outline:2px solid var(--blue);outline-offset:2px}
+.q.missing{background:var(--warn)}
+.locked .opt{cursor:default}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px;align-items:center}
+button{font:inherit;font-weight:600;font-size:16px;min-height:44px;padding:10px 20px;border:0;background:var(--blue);color:#fff;cursor:pointer}
+button.sec{background:transparent;color:var(--blue);border:1px solid var(--blue)}
+button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.msg{color:var(--warnink);font-weight:600;font-size:15px}
+.done{display:none;margin-top:26px;border:1px solid var(--soft);background:var(--lila);padding:18px}
+.done.show{display:block}
+.done h3{margin:0 0 6px;font-size:18px;font-weight:600}
+textarea{width:100%;font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;padding:10px;border:1px solid var(--soft);background:var(--paper);color:var(--ink);resize:vertical}
+#code{min-height:90px;overflow-wrap:anywhere}
+details{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-size:15px}
+summary{cursor:pointer;color:var(--mut);min-height:32px}
+table{border-collapse:collapse;width:100%;font-size:14px;margin-top:12px}
+th,td{border:1px solid var(--soft);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:light-dark(#f0efec,#2b2f33);font-weight:600}
+td.n{text-align:right;white-space:nowrap}
+.bad{color:var(--warnink);font-weight:600}
+.foot{display:flex;justify-content:space-between;border-top:1px solid var(--line);margin-top:34px;padding-top:6px;font-size:14px;color:var(--mut)}
+@media(max-width:600px){.opts{grid-template-columns:minmax(0,1fr);padding-left:0}.paper{margin:0}.row .r{margin-left:0}}
+</style>
+</head>
+<body>
+<main class="paper" id="paper">
+  <div class="top"><b>Hans-Brüggemann-Schule Bordesholm</b>Gemeinschaftsschule mit Oberstufe</div>
+  <div class="titel">Test: Der Weg in die NS-Diktatur (1933–1938)</div>
+  <div class="row"><label for="name">Name:</label><input id="name" autocomplete="name" placeholder="Vor- und Nachname"><span class="r">Geschichte / Fraas / 9e</span></div>
+  <p class="hint"><span class="nbox" style="margin:0 8px 0 0">MC</span>Klicke bei jeder Frage <u>genau eine</u> richtige Antwort an. Für jede richtige Antwort gibt es einen Punkt (insgesamt 18). Klicke am Ende auf „Test abgeben“ und kopiere deinen Code.</p>
+  <form id="test"><section><h2><span class="hic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2D82AE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M16.555 3.843l3.602 3.602a2.877 2.877 0 0 1 0 4.069l-2.643 2.643a2.877 2.877 0 0 1 -4.069 0l-.301 -.301l-6.558 6.558a2 2 0 0 1 -1.239 .578l-.175 .008h-1.172a1 1 0 0 1 -.993 -.883l-.007 -.117v-1.172a2 2 0 0 1 .467 -1.284l.119 -.13l.414 -.414h2v-2h2v-2l2.144 -2.144l-.301 -.301a2.877 2.877 0 0 1 0 -4.069l2.643 -2.643a2.877 2.877 0 0 1 4.069 0" />
+  <path d="M15 9h.01" />
+</svg></span><span>30. Januar 1933: Hitler wird Reichskanzler</span><span class="nbox">02</span></h2><fieldset class="q" id="f1"><legend><span class="circ">1</span><span>Wer ernannte Hitler am 30. Januar 1933 zum Reichskanzler?</span></legend><div class="opts"><label class="opt"><input type="radio" name="q1" value="0"><span class="lt">a)</span><span>Franz von Papen</span></label><label class="opt"><input type="radio" name="q1" value="1"><span class="lt">b)</span><span>Reichspräsident Hindenburg</span></label><label class="opt"><input type="radio" name="q1" value="2"><span class="lt">c)</span><span>der Reichstag durch eine Wahl</span></label><label class="opt"><input type="radio" name="q1" value="3"><span class="lt">d)</span><span>Otto Wels</span></label></div></fieldset><fieldset class="q" id="f2"><legend><span class="circ">2</span><span>Welche Probleme schwächten die Weimarer Republik vor 1933?</span></legend><div class="opts"><label class="opt"><input type="radio" name="q2" value="0"><span class="lt">a)</span><span>Weltwirtschaftskrise, Millionen Arbeitslose, Regierungen ohne Mehrheit</span></label><label class="opt"><input type="radio" name="q2" value="1"><span class="lt">b)</span><span>ein verlorener Krieg gegen Frankreich im Jahr 1932</span></label><label class="opt"><input type="radio" name="q2" value="2"><span class="lt">c)</span><span>zu viele Parteien mit absoluter Mehrheit</span></label><label class="opt"><input type="radio" name="q2" value="3"><span class="lt">d)</span><span>die Rückkehr des Kaisers</span></label></div></fieldset><fieldset class="q" id="f3"><legend><span class="circ">3</span><span>Was glaubten konservative Politiker wie Franz von Papen?</span></legend><div class="opts"><label class="opt"><input type="radio" name="q3" value="0"><span class="lt">a)</span><span>Hitler werde nach wenigen Wochen zurücktreten.</span></label><label class="opt"><input type="radio" name="q3" value="1"><span class="lt">b)</span><span>Die NSDAP werde bald verboten.</span></label><label class="opt"><input type="radio" name="q3" value="2"><span class="lt">c)</span><span>Sie könnten Hitler „einrahmen“ und lenken.</span></label><label class="opt"><input type="radio" name="q3" value="3"><span class="lt">d)</span><span>Hitler werde die Demokratie stärken.</span></label></div></fieldset><fieldset class="q" id="f4"><legend><span class="circ">4</span><span>Warum sprechen viele Historiker von „Machtübergabe“ statt von „Machtergreifung“?</span></legend><div class="opts"><label class="opt"><input type="radio" name="q4" value="0"><span class="lt">a)</span><span>Hitler eroberte die Macht mit einem Putsch.</span></label><label class="opt"><input type="radio" name="q4" value="1"><span class="lt">b)</span><span>Das Volk wählte Hitler direkt zum Kanzler.</span></label><label class="opt"><input type="radio" name="q4" value="2"><span class="lt">c)</span><span>Hindenburg übergab Hitler sein Amt als Reichspräsident.</span></label><label class="opt"><input type="radio" name="q4" value="3"><span class="lt">d)</span><span>Die alten Eliten gaben Hitler die Macht, er nahm sie nicht mit Gewalt.</span></label></div></fieldset></section><section><h2><span class="hic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2D82AE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0" />
+  <path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0" />
+  <path d="M3 6l0 13" />
+  <path d="M12 6l0 13" />
+  <path d="M21 6l0 13" />
+</svg></span><span>Die Ideologie: Was will die NSDAP?</span><span class="nbox">03</span></h2><fieldset class="q" id="f5"><legend><span class="circ">5</span><span>Was bedeutet das „Führerprinzip“?</span></legend><div class="opts"><label class="opt"><input type="radio" name="q5" value="0"><span class="lt">a)</span><span>Einer bestimmt, alle anderen müssen gehorchen.</span></label><label class="opt"><input type="radio" name="q5" value="1"><span class="lt">b)</span><span>Das Volk wählt jedes Jahr einen neuen Führer.</span></label><label class="opt"><input type="radio" name="q5" value="2"><span class="lt">c)</span><span>Jede Partei hat einen eigenen Führer.</span></label><label class="opt"><input type="radio" name="q5" value="3"><span class="lt">d)</span><span>Der Reichstag führt die Regierung.</span></label></div></fieldset><fieldset class="q" id="f6"><legend><span class="circ">6</span><span>Was meinten die Nazis mit „Volksgemeinschaft“?</span></legend><div class="opts"><label class="opt"><input type="radio" name="q6" value="0"><span class="lt">a)</span><span>eine Gemeinschaft aller Menschen in Europa</span></label><label class="opt"><input type="radio" name="q6" value="1"><span class="lt">b)</span><span>eine Einheit aller „Deutschen“, aus der andere ausgeschlossen wurden</span></label><label class="opt"><input type="radio" name="q6" value="2"><span class="lt">c)</span><span>einen Verein für Volksmusik</span></label><label class="opt"><input type="radio" name="q6" value="3"><span class="lt">d)</span><span>die Zusammenarbeit aller Parteien im Reichstag</span></label></div></fieldset><fieldset class="q" id="f7"><legend><span class="circ">7</span><span>Welches Ziel verbanden die Nazis mit dem Begriff „Lebensraum im Osten“?</span></legend><div class="opts"><label class="opt"><input type="radio" name="q7" value="0"><span class="lt">a)</span><span>Umzug der Hauptstadt nach Osten</span></label><label class="opt"><input type="radio" name="q7" value="1"><span class="lt">b)</span><span>Bau neuer Wohnungen in Berlin</span></label><label class="opt"><input type="radio" name="q7" value="2"><span class="lt">c)</span><span>Eroberung von neuem Land durch Krieg</span></label><label class="opt"><input type="radio" name="q7" value="3"><span class="lt">d)</span><span>Freundschaft mit den Nachbarländern</span></label></div></fieldset></section><section><h2><span class="hic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2D82AE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M13 10l7.383 7.418c.823 .82 .823 2.148 0 2.967a2.11 2.11 0 0 1 -2.976 0l-7.407 -7.385" />
+  <path d="M6 9l4 4" />
+  <path d="M13 10l-4 -4" />
+  <path d="M3 21h7" />
+  <path d="M6.793 15.793l-3.586 -3.586a1 1 0 0 1 0 -1.414l2.293 -2.293l.5 .5l3 -3l-.5 -.5l2.293 -2.293a1 1 0 0 1 1.414 0l3.586 3.586a1 1 0 0 1 0 1.414l-2.293 2.293l-.5 -.5l-3 3l.5 .5l-2.293 2.293a1 1 0 0 1 -1.414 0" />
+</svg></span><span>Das Ermächtigungsgesetz: Ende der Demokratie</span><span class="nbox">04</span></h2><fieldset class="q" id="f8"><legend><span class="circ">8</span><span>Was wurde mit der Reichstagsbrandverordnung abgeschafft?</span></legend><div class="opts"><label class="opt"><input type="radio" name="q8" value="0"><span class="lt">a)</span><span>das Amt des Reichspräsidenten</span></label><label class="opt"><input type="radio" name="q8" value="1"><span class="lt">b)</span><span>die Hitlerjugend</span></label><label class="opt"><input type="radio" name="q8" value="2"><span class="lt">c)</span><span>die Wehrpflicht</span></label><label class="opt"><input type="radio" name="q8" value="3"><span class="lt">d)</span><span>wichtige Grundrechte wie Meinungs- und Pressefreiheit</span></label></div></fieldset><fieldset class="q" id="f9"><legend><span class="circ">9</span><span>Was erlaubte das Ermächtigungsgesetz vom 23. März 1933?</span></legend><div class="opts"><label class="opt"><input type="radio" name="q9" value="0"><span class="lt">a)</span><span>Die Regierung durfte Gesetze ohne den Reichstag machen.</span></label><label class="opt"><input type="radio" name="q9" value="1"><span class="lt">b)</span><span>Der Reichstag durfte den Kanzler absetzen.</span></label><label class="opt"><input type="radio" name="q9" value="2"><span class="lt">c)</span><span>Alle Bürger durften über Gesetze abstimmen.</span></label><label class="opt"><input type="radio" name="q9" value="3"><span class="lt">d)</span><span>Die Länder bekamen mehr Macht.</span></label></div></fieldset><fieldset class="q" id="f10"><legend><span class="circ">10</span><span>Welche Partei stimmte im Reichstag gegen das Ermächtigungsgesetz?</span></legend><div class="opts"><label class="opt"><input type="radio" name="q10" value="0"><span class="lt">a)</span><span>die NSDAP</span></label><label class="opt"><input type="radio" name="q10" value="1"><span class="lt">b)</span><span>nur die SPD</span></label><label class="opt"><input type="radio" name="q10" value="2"><span class="lt">c)</span><span>alle Parteien</span></label><label class="opt"><input type="radio" name="q10" value="3"><span class="lt">d)</span><span>die KPD</span></label></div></fieldset><fieldset class="q" id="f11"><legend><span class="circ">11</span><span>Was gehörte zur „Gleichschaltung“?</span></legend><div class="opts"><label class="opt"><input type="radio" name="q11" value="0"><span class="lt">a)</span><span>Neuwahlen mit vielen Parteien</span></label><label class="opt"><input type="radio" name="q11" value="1"><span class="lt">b)</span><span>mehr Rechte für Gewerkschaften</span></label><label class="opt"><input type="radio" name="q11" value="2"><span class="lt">c)</span><span>Verbot aller anderen Parteien und Auflösung der Gewerkschaften</span></label><label class="opt"><input type="radio" name="q11" value="3"><span class="lt">d)</span><span>die Gründung neuer Zeitungen</span></label></div></fieldset></section><section><h2><span class="hic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2D82AE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M12 2l3 5h6l-3 5l3 5h-6l-3 5l-3 -5h-6l3 -5l-3 -5h6l3 -5" />
+</svg></span><span>Der 9. November 1938: Spontan oder geplant?</span><span class="nbox">05</span></h2><fieldset class="q" id="f12"><legend><span class="circ">12</span><span>Wer befahl die Gewalt beim Novemberpogrom 1938?</span></legend><div class="opts"><label class="opt"><input type="radio" name="q12" value="0"><span class="lt">a)</span><span>die NS-Führung um Goebbels</span></label><label class="opt"><input type="radio" name="q12" value="1"><span class="lt">b)</span><span>die Polizei aus eigenem Willen</span></label><label class="opt"><input type="radio" name="q12" value="2"><span class="lt">c)</span><span>wütende Bürger ganz spontan</span></label><label class="opt"><input type="radio" name="q12" value="3"><span class="lt">d)</span><span>der Reichstag</span></label></div></fieldset><fieldset class="q" id="f13"><legend><span class="circ">13</span><span>Wie viele jüdische Männer kamen nach dem Pogrom in Konzentrationslager?</span></legend><div class="opts"><label class="opt"><input type="radio" name="q13" value="0"><span class="lt">a)</span><span>etwa 300</span></label><label class="opt"><input type="radio" name="q13" value="1"><span class="lt">b)</span><span>etwa 3.000</span></label><label class="opt"><input type="radio" name="q13" value="2"><span class="lt">c)</span><span>etwa 30.000</span></label><label class="opt"><input type="radio" name="q13" value="3"><span class="lt">d)</span><span>etwa 300.000</span></label></div></fieldset><fieldset class="q" id="f14"><legend><span class="circ">14</span><span>Wie verhielten sich Polizei und Feuerwehr?</span></legend><div class="opts"><label class="opt"><input type="radio" name="q14" value="0"><span class="lt">a)</span><span>Sie schützten die Synagogen.</span></label><label class="opt"><input type="radio" name="q14" value="1"><span class="lt">b)</span><span>Sie verhafteten die SA-Männer.</span></label><label class="opt"><input type="radio" name="q14" value="2"><span class="lt">c)</span><span>Sie warnten die jüdischen Familien.</span></label><label class="opt"><input type="radio" name="q14" value="3"><span class="lt">d)</span><span>Sie griffen nicht ein.</span></label></div></fieldset></section><section><h2><span class="hic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2D82AE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M10 13a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+  <path d="M8 21v-1a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v1" />
+  <path d="M15 5a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+  <path d="M17 10h2a2 2 0 0 1 2 2v1" />
+  <path d="M5 5a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+  <path d="M3 13v-1a2 2 0 0 1 2 -2h2" />
+</svg></span><span>BDM und HJ: Freiwillig oder unfreiwillig?</span><span class="nbox">06</span></h2><fieldset class="q" id="f15"><legend><span class="circ">15</span><span>Warum traten am Anfang viele Jugendliche freiwillig in HJ und BDM ein?</span></legend><div class="opts"><label class="opt"><input type="radio" name="q15" value="0"><span class="lt">a)</span><span>Sie bekamen dafür Geld.</span></label><label class="opt"><input type="radio" name="q15" value="1"><span class="lt">b)</span><span>Zeltlager, Sport, Abenteuer und Gemeinschaft waren attraktiv.</span></label><label class="opt"><input type="radio" name="q15" value="2"><span class="lt">c)</span><span>Sie mussten dafür nicht mehr zur Schule.</span></label><label class="opt"><input type="radio" name="q15" value="3"><span class="lt">d)</span><span>Ihre Eltern waren dazu gesetzlich verpflichtet.</span></label></div></fieldset><fieldset class="q" id="f16"><legend><span class="circ">16</span><span>Ab wann war die Mitgliedschaft in der HJ Pflicht?</span></legend><div class="opts"><label class="opt"><input type="radio" name="q16" value="0"><span class="lt">a)</span><span>ab 1933</span></label><label class="opt"><input type="radio" name="q16" value="1"><span class="lt">b)</span><span>ab 1934</span></label><label class="opt"><input type="radio" name="q16" value="2"><span class="lt">c)</span><span>ab 1936</span></label><label class="opt"><input type="radio" name="q16" value="3"><span class="lt">d)</span><span>ab 1939</span></label></div></fieldset></section><section><h2><span class="hic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2D82AE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M22 9l-10 -4l-10 4l10 4l10 -4v6" />
+  <path d="M6 10.6v5.4a6 3 0 0 0 12 0v-5.4" />
+</svg></span><span>Der NS-Staat im Schulalltag</span><span class="nbox">07</span></h2><fieldset class="q" id="f17"><legend><span class="circ">17</span><span>Was gehörte im NS-Staat zum Schulalltag?</span></legend><div class="opts"><label class="opt"><input type="radio" name="q17" value="0"><span class="lt">a)</span><span>Hitlergruß, Fahnenappelle und „Rassenkunde“</span></label><label class="opt"><input type="radio" name="q17" value="1"><span class="lt">b)</span><span>freie Wahl der Schulfächer</span></label><label class="opt"><input type="radio" name="q17" value="2"><span class="lt">c)</span><span>Unterricht über Demokratie und Menschenrechte</span></label><label class="opt"><input type="radio" name="q17" value="3"><span class="lt">d)</span><span>Klassensprecherwahlen</span></label></div></fieldset><fieldset class="q" id="f18"><legend><span class="circ">18</span><span>Was galt ab November 1938 für jüdische Kinder?</span></legend><div class="opts"><label class="opt"><input type="radio" name="q18" value="0"><span class="lt">a)</span><span>Sie bekamen eigene Klassen an deutschen Schulen.</span></label><label class="opt"><input type="radio" name="q18" value="1"><span class="lt">b)</span><span>Sie durften keine deutschen Schulen mehr besuchen.</span></label><label class="opt"><input type="radio" name="q18" value="2"><span class="lt">c)</span><span>Sie mussten in die HJ eintreten.</span></label><label class="opt"><input type="radio" name="q18" value="3"><span class="lt">d)</span><span>Sie durften nur noch vormittags zur Schule.</span></label></div></fieldset></section>
+    <div class="btns"><button type="submit" id="submit">Test abgeben</button><span class="msg" id="msg" role="alert"></span></div>
+  </form>
+  <div class="done" id="done">
+    <h3>Dein Abgabe-Code</h3>
+    <p style="margin:0 0 10px">Kopiere den ganzen Code und schicke ihn an deine Lehrkraft (zum Beispiel per IServ-Nachricht oder in die Aufgabe). Deine Antworten sind jetzt gesperrt.</p>
+    <textarea id="code" readonly aria-label="Abgabe-Code"></textarea>
+    <div class="btns" style="margin-top:10px"><button type="button" id="copy">Code kopieren</button><span id="copied" style="font-weight:600"></span></div>
+  </div>
+  <div class="foot"><span>Geschichte</span><span>Test 9e</span></div>
+</main>
+<script>
+{
+const KEY = [1, 0, 2, 3, 0, 1, 2, 3, 0, 1, 2, 0, 2, 3, 1, 3, 0, 1];
+const N = KEY.length;
+const SALT = "HBS-Fraas-9e-NS";
+const form = document.getElementById('test');
+const nameEl = document.getElementById('name');
+const msg = document.getElementById('msg');
+const LS = 'ns9e-test-v1';
+
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0).toString(36).toUpperCase().padStart(7,'0').slice(-6);}
+function enc(o){return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/=+$/,'');}
+function answers(){const a=[];for(let i=1;i<=N;i++){const c=form.querySelector(`input[name=q${i}]:checked`);a.push(c?Number(c.value):-1);}return a;}
+function esc(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+function save(){try{localStorage.setItem(LS,JSON.stringify({n:nameEl.value,a:answers(),code:document.getElementById('code').value}));}catch(e){}}
+function load(){try{const d=JSON.parse(localStorage.getItem(LS)||'null');if(!d)return;nameEl.value=d.n||'';(d.a||[]).forEach((v,i)=>{if(v>=0){const el=form.querySelector(`input[name=q${i+1}][value="${v}"]`);if(el)el.checked=true;}});if(d.code){showCode(d.code);}}catch(e){}}
+
+function lock(){form.classList.add('locked');form.querySelectorAll('input').forEach(i=>i.disabled=true);nameEl.disabled=true;document.getElementById('submit').disabled=true;document.getElementById('submit').style.opacity=.5;}
+function showCode(code){document.getElementById('code').value=code;document.getElementById('done').classList.add('show');lock();}
+
+form.addEventListener('change',e=>{const f=e.target.closest('.q');if(f)f.classList.remove('missing');msg.textContent='';save();});
+nameEl.addEventListener('input',()=>{msg.textContent='';save();});
+
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=nameEl.value.trim();
+  const a=answers();
+  form.querySelectorAll('.q').forEach((f,i)=>f.classList.toggle('missing',a[i]<0));
+  if(!name){msg.textContent='Bitte trage zuerst deinen Namen ein.';nameEl.focus();return;}
+  const miss=a.map((v,i)=>v<0?i+1:0).filter(Boolean);
+  if(miss.length){msg.textContent='Es fehlen noch Antworten bei Frage '+miss.join(', ')+'.';document.getElementById('f'+miss[0]).scrollIntoView({behavior:'smooth',block:'center'});return;}
+  const payload={n:name,a:a.map(v=>'ABCD'[v]).join(''),t:(d=>new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,16))(new Date())};
+  const body=enc(payload);
+  const code='NS9E-'+body+'-'+hash(body+SALT);
+  showCode(code);save();
+  document.getElementById('done').scrollIntoView({behavior:'smooth',block:'start'});
+});
+
+async function copyText(text,out,el){
+  try{await navigator.clipboard.writeText(text);out.textContent='Kopiert!';}
+  catch(err){if(el){el.focus();el.select();}out.textContent='Bitte markieren und mit Strg+C (Mac: Cmd+C) kopieren.';}
+}
+document.getElementById('copy').addEventListener('click',()=>{const el=document.getElementById('code');copyText(el.value,document.getElementById('copied'),el);});
+
+load();
+}
+</script>
+</body>
+</html>
